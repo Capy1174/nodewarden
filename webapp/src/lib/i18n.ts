@@ -15,7 +15,8 @@ export type Locale =
   | 'de'
   | 'fr'
   | 'it'
-  | 'sv';
+  | 'sv'
+  | 'ja';
 
 import enMessages from './i18n/locales/en';
 const LOCALE_STORAGE_KEY = 'nodewarden.locale';
@@ -33,6 +34,7 @@ export const AVAILABLE_LOCALES: readonly { value: Locale; label: string }[] = [
   { value: 'fr', label: 'Français' },
   { value: 'it', label: 'Italiano' },
   { value: 'sv', label: 'Svenska' },
+  { value: 'ja', label: '日本語' },
 ];
 
 let locale: Locale = resolveInitialLocale();
@@ -63,6 +65,7 @@ function resolveInitialLocale(): Locale {
       if (normalized.startsWith('fr')) return 'fr';
       if (normalized.startsWith('it')) return 'it';
       if (normalized.startsWith('sv')) return 'sv';
+      if (normalized.startsWith('ja')) return 'ja';
     }
   }
   return 'en';
@@ -79,6 +82,7 @@ const localeLoaders: Record<Locale, () => Promise<{ default: MessageTable }>> = 
   fr: () => import('./i18n/locales/fr'),
   it: () => import('./i18n/locales/it'),
   sv: () => import('./i18n/locales/sv'),
+  ja: () => import('./i18n/locales/ja'),
 };
 
 function localeToHtmlLang(value: Locale): string {
@@ -163,6 +167,7 @@ export function translateServerError(message: string | null | undefined, fallbac
 
   const key = {
     'Account is disabled': 'txt_server_error_account_disabled',
+    'The client copy of this cipher is out of date. Resync the client and try again.': 'txt_item_changed_elsewhere',
     'Another backup or restore run is already in progress': 'txt_backup_error_another_backup_or_restore_running',
     'Another backup run is already in progress': 'txt_backup_error_another_backup_running',
     'Backup archive upload failed': 'txt_backup_error_archive_upload_failed',
